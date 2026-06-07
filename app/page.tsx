@@ -68,35 +68,35 @@ export default function Home() {
         </div>
 
         <h1 className="text-5xl md:text-6xl font-extrabold text-gray-800 leading-tight max-w-3xl">
-          Identify Any Medicine{" "}
-          <span className="text-green-600">Instantly</span>
+          Your AI-Powered{" "}
+          <span className="text-green-600">Health Assistant</span>
         </h1>
 
         <p className="text-lg text-gray-500 max-w-xl">
-          Upload a photo of any medicine package and get detailed information — uses, dosage, side effects, and more — in seconds.
+          Chat about any medicine, disease, or symptom — or upload a medicine photo for instant identification. All powered by Gemini AI.
         </p>
 
         <div className="flex gap-4 flex-wrap justify-center">
           <Link
-            href={session ? "/upload" : "/signup"}
+            href={session ? "/chat" : "/signup"}
             className="bg-green-600 text-white px-8 py-4 rounded-xl font-semibold text-lg hover:bg-green-700 transition shadow-md hover:shadow-lg"
           >
-            📷 Identify Medicine
+            🩺 Start Health Chat
           </Link>
           <Link
-            href="/login"
+            href={session ? "/upload" : "/signup"}
             className="bg-white text-green-700 border border-green-300 px-8 py-4 rounded-xl font-semibold text-lg hover:bg-green-50 transition"
           >
-            Login
+            📷 Scan Medicine
           </Link>
         </div>
 
         {/* Feature cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12 max-w-4xl w-full">
           {[
-            { icon: "🔍", title: "Smart Recognition", desc: "Gemini Vision analyzes the package and extracts all key information." },
-            { icon: "📋", title: "Complete Info", desc: "Name, generic name, uses, dosage, side effects, precautions and more." },
-            { icon: "⚡", title: "Instant Results", desc: "Get detailed medicine info in under 5 seconds." },
+            { icon: "🩺", title: "AI Health Chat", desc: "Ask anything about medicines, diseases, symptoms, or drug interactions. Get structured answers instantly." },
+            { icon: "📷", title: "Medicine Scanner", desc: "Upload a photo of any medicine package — Gemini Vision identifies it and gives you complete details." },
+            { icon: "⚡", title: "Instant & Clear", desc: "Well-structured responses with sections, bullet points, and plain-language explanations." },
           ].map((f) => (
             <div key={f.title} className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 text-left">
               <div className="text-3xl mb-3">{f.icon}</div>

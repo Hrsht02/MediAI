@@ -49,15 +49,39 @@ export default function DashboardPage() {
       {/* Content */}
       <div className="flex-1 max-w-4xl mx-auto w-full px-6 py-12">
         <div className="mb-10">
-          <h1 className="text-3xl font-bold text-gray-800">
-            Welcome back 👋
-          </h1>
+          <h1 className="text-3xl font-bold text-gray-800">Welcome back 👋</h1>
           <p className="text-gray-500 mt-1">
-            {session} — What would you like to do?
+            {session} — What would you like to do today?
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {/* Main feature cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+
+          {/* AI Chat card */}
+          <Link
+            href="/chat"
+            className="group bg-white rounded-2xl shadow-sm border border-gray-100 p-8 hover:shadow-md hover:border-teal-200 transition flex flex-col gap-4"
+          >
+            <div className="w-14 h-14 bg-teal-100 rounded-xl flex items-center justify-center text-3xl group-hover:bg-teal-200 transition">
+              🩺
+            </div>
+            <div>
+              <h2 className="text-xl font-bold text-gray-800">AI Health Chat</h2>
+              <p className="text-sm text-gray-500 mt-1">
+                Ask anything — medicines, diseases, symptoms, drug interactions. Get clear, structured answers instantly.
+              </p>
+            </div>
+            <div className="mt-auto flex items-center gap-2">
+              <span className="text-sm font-semibold text-teal-600 group-hover:underline">
+                Start chatting →
+              </span>
+              <span className="text-xs bg-teal-50 text-teal-600 border border-teal-200 rounded-full px-2 py-0.5">
+                New
+              </span>
+            </div>
+          </Link>
+
           {/* Upload card */}
           <Link
             href="/upload"
@@ -69,32 +93,56 @@ export default function DashboardPage() {
             <div>
               <h2 className="text-xl font-bold text-gray-800">Identify Medicine</h2>
               <p className="text-sm text-gray-500 mt-1">
-                Upload a medicine package photo and get instant AI-powered information.
+                Upload a medicine package photo and get instant AI-powered information — name, uses, dosage and more.
               </p>
             </div>
             <div className="mt-auto">
               <span className="text-sm font-semibold text-green-600 group-hover:underline">
-                Upload now →
+                Upload photo →
               </span>
             </div>
           </Link>
+        </div>
 
-          {/* Info card */}
-          <div className="bg-gradient-to-br from-green-600 to-teal-600 rounded-2xl p-8 text-white flex flex-col gap-4">
-            <div className="text-3xl">⚕️</div>
-            <div>
-              <h2 className="text-xl font-bold">How it works</h2>
-              <ul className="text-sm mt-2 space-y-2 text-green-100">
-                <li>1. Click "Identify Medicine" above</li>
-                <li>2. Upload or drag a medicine photo</li>
-                <li>3. Gemini AI analyzes the package</li>
-                <li>4. Get full info: uses, dosage, side effects</li>
-              </ul>
-            </div>
-            <p className="text-xs text-green-200 mt-auto">
-              For informational purposes only. Always consult a doctor.
-            </p>
+        {/* What you can ask section */}
+        <div className="bg-gradient-to-br from-teal-600 to-green-600 rounded-2xl p-6 text-white">
+          <h3 className="font-bold text-lg mb-4">💬 What you can ask MediAI</h3>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            {[
+              {
+                icon: "💊",
+                title: "Medicines",
+                examples: ["Side effects of Aspirin", "Ibuprofen vs Paracetamol", "What is Metformin?"],
+              },
+              {
+                icon: "🦠",
+                title: "Diseases",
+                examples: ["What is Type 2 Diabetes?", "How is hypertension treated?", "Symptoms of dengue"],
+              },
+              {
+                icon: "🤒",
+                title: "Symptoms",
+                examples: ["Chest pain causes", "Why do I feel dizzy?", "Fever and sore throat"],
+              },
+            ].map((cat) => (
+              <div key={cat.title} className="bg-white/10 rounded-xl p-4">
+                <div className="flex items-center gap-2 mb-2">
+                  <span className="text-xl">{cat.icon}</span>
+                  <span className="font-semibold text-sm">{cat.title}</span>
+                </div>
+                <ul className="space-y-1">
+                  {cat.examples.map((ex) => (
+                    <li key={ex} className="text-xs text-white/80">
+                      • {ex}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
+          <p className="text-xs text-white/60 mt-4">
+            For informational purposes only. Always consult a licensed healthcare professional for personal medical advice.
+          </p>
         </div>
       </div>
     </main>
